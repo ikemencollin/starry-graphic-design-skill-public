@@ -1,0 +1,100 @@
+[
+  {
+    "slug": "aster-thread",
+    "name": "Aster Thread",
+    "live": [
+      "17:30",
+      "17:50"
+    ],
+    "lane": "A",
+    "meet": [
+      "17:58",
+      "18:48"
+    ],
+    "position": "50% 44%"
+  },
+  {
+    "slug": "paper-parade",
+    "name": "Paper Parade",
+    "live": [
+      "17:55",
+      "18:15"
+    ],
+    "lane": "B",
+    "meet": [
+      "18:23",
+      "19:13"
+    ],
+    "position": "50% 44%"
+  },
+  {
+    "slug": "soda-atlas",
+    "name": "Soda Atlas",
+    "live": [
+      "18:20",
+      "18:40"
+    ],
+    "lane": "C",
+    "meet": [
+      "18:48",
+      "19:38"
+    ],
+    "position": "50% 45%"
+  },
+  {
+    "slug": "velvet-relay",
+    "name": "Velvet Relay",
+    "live": [
+      "18:45",
+      "19:05"
+    ],
+    "lane": "A",
+    "meet": [
+      "19:13",
+      "20:03"
+    ],
+    "position": "50% 45%"
+  },
+  {
+    "slug": "lumen-lace",
+    "name": "Lumen Lace",
+    "live": [
+      "19:10",
+      "19:30"
+    ],
+    "lane": "B",
+    "meet": [
+      "19:38",
+      "20:28"
+    ],
+    "position": "50% 44%"
+  },
+  {
+    "slug": "iron-halo",
+    "name": "Iron Halo",
+    "live": [
+      "19:35",
+      "19:55"
+    ],
+    "lane": "C",
+    "meet": [
+      "20:03",
+      "20:53"
+    ],
+    "position": "50% 44%"
+  },
+  {
+    "slug": "noctilume",
+    "name": "NOCTILUME",
+    "live": [
+      "20:05",
+      "20:45"
+    ],
+    "lane": "A",
+    "meet": [
+      "20:55",
+      "22:00"
+    ],
+    "position": "50% 45%"
+  }
+]

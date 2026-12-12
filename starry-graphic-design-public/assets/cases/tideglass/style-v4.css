@@ -1,0 +1,86 @@
+.revamp .poster::before {
+    inset:0 0 auto;
+    height:13%;
+    background:url('media/expanded-scene.png') center top / 100% auto no-repeat;
+    filter:none;
+    opacity:1;
+}
+.revamp .poster .hero {
+    width:100%;
+    top:3.4%;
+    left:0;
+    filter:brightness(1.06) contrast(1.015) saturate(.94);
+    mask-image:linear-gradient(180deg,transparent,#000 7%,#000 85%,transparent 100%);
+    mask-composite:add;
+}
+.revamp .veils {
+    background:linear-gradient(180deg,#07182016,transparent 11%,transparent 37%,#07182044 45%,#081820a8 50%,#081820 56%);
+}
+.revamp .woven { opacity:.9; mask-image:linear-gradient(180deg,transparent 36%,#000 57%); }
+.edge-work {
+    position:absolute;
+    inset:.16%;
+    width:99.68%;
+    height:99.68%;
+    object-fit:contain;
+    pointer-events:none;
+    z-index:0;
+    filter:saturate(.68) brightness(.79);
+    opacity:.43;
+}
+.revamp .surround { inset:1.48% 1.9%; }
+.revamp .surround img { filter:saturate(.84) brightness(.86); mask-image:none; }
+.revamp .swash-left { opacity:.24; left:4%; }
+.revamp .swash-right { opacity:.3; right:3%; }
+.revamp .date {
+    display:block;
+    width:15.5cqw;
+    height:10.4762cqw;
+}
+.revamp .date-month,.revamp .date-day { display:contents; }
+.revamp .date b {
+    position:absolute;
+    font:400 7.75cqw/.92 "Bodoni MT","Bodoni Moda","Bodoni Bk BT",Didot,Georgia,serif;
+    font-variant-numeric:lining-nums tabular-nums;
+    letter-spacing:-.024em;
+}
+.revamp .date-month b { top:.05cqw; left:.05cqw; }
+.revamp .date-day b { top:2.58cqw; left:6.3cqw; }
+.revamp .date i {
+    position:absolute;
+    top:.544cqw;
+    left:6.08cqw;
+    height:7.30cqw;
+    rotate:26deg;
+    border-color:#bdd4ca;
+}
+.revamp .date small { position:absolute; color:#bad3cf; font-family:Garamond,Georgia,serif; line-height:1; letter-spacing:.065em; }
+.revamp .date-month small { top:7.48cqw; left:.14cqw; font-size:1.86cqw; }
+.revamp .date-day small { top:.208cqw; left:9.238cqw; font-size:2.59cqw; }
+.revamp .subtitle { top:45.30%; align-items:baseline; gap:1.18cqw; }
+.revamp .subtitle::before { inset:auto; top:50%; left:50%; margin:0; width:39.9cqw; height:4.67cqw; transform:translate(-50%,-50%); }
+.revamp .subtitle span { transform:translateY(-.28cqw); }
+.revamp .subtitle .idol { font-size:2.12cqw; letter-spacing:.034em; font-kerning:normal; }
+.revamp .subtitle .bday { font-size:1.89cqw; letter-spacing:.016em; word-spacing:.068em; font-kerning:normal; }
+.revamp .group-photo { outline:0; box-shadow:0 1px 4px #03090dbd; }
+.revamp .group-photo .art-rim {
+    inset:auto;
+    left:50%;
+    top:50%;
+    width:calc(100% + 1.24cqw);
+    height:auto;
+    transform:translate(-50%,-50%);
+    filter:saturate(.75) brightness(.89);
+}
+.footer-plaque {
+    position:absolute;
+    z-index:3;
+    left:50%;
+    bottom:2.05%;
+    width:26.8cqw;
+    height:auto;
+    transform:translateX(-50%);
+    filter:saturate(.76) brightness(.93) drop-shadow(0 .23cqw .45cqw #020806);
+    pointer-events:none;
+}
+.revamp .organizer { width:8.5%; bottom:2.88%; }

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STARRY 公开版 · 版式参考板</title>
+<style>
+  :root { color-scheme:light; --ink:#171424; --muted:#534a61; --purple:#643f85; --line:#d0bdd9; --paper:#fbf8f5; --panel:#efe5f2 }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.6 'Microsoft YaHei','PingFang SC',system-ui,sans-serif }
+  main { max-width:1100px; margin:auto; padding:40px clamp(18px,5vw,64px) 50px }
+  header { border-top:4px solid var(--purple); display:grid; grid-template-columns:1fr auto; align-items:end; gap:20px; padding:19px 0 24px }
+  .brand { margin:0 0 5px; color:var(--purple); font:700 12px/1.4 system-ui,sans-serif; letter-spacing:.08em }
+  h1,h2,h3,p,figure { margin:0 }
+  h1 { font-size:clamp(32px,6vw,53px); line-height:1.2; letter-spacing:-.055em }
+  .intro { color:var(--muted); margin:8px 0 0 }
+  button { border:1px solid #9475a7; background:transparent; color:var(--purple); border-radius:5px; padding:8px 12px; font:inherit; white-space:nowrap; cursor:pointer }
+  button[aria-pressed="true"] { background:var(--purple); color:white }
+  a { color:var(--purple); text-underline-offset:3px }
+  section { border-top:1px solid var(--line); padding:22px 0 26px }
+  h2 { font-size:25px; line-height:1.3; margin:0 0 13px }
+  h3 { font-size:16px; margin:8px 0 2px }
+  figcaption, .micro { font-size:13px; color:var(--muted); line-height:1.5 }
+  .structure,.edge { display:grid; grid-template-columns:minmax(210px,270px) 1fr; gap:clamp(18px,5vw,48px); align-items:start }
+  .poster { background:#fcf4ff; border:1px solid #9877a9; max-width:270px; aspect-ratio:210/297; padding:13px; display:grid; position:relative; gap:5px; grid-template-rows:1.6fr .6fr .25fr 1fr .56fr .21fr }
+  .poster > *, .mock > * { position:relative; z-index:1 }
+  .unit,.face,.stage,.room,.guide { background:var(--panel); border:1px solid #bfa6cd; color:#423055; display:grid; place-items:center; font-size:12px; text-align:center; line-height:1.2 }
+  .portrait { display:grid; place-items:center; }
+  .face { width:66px; aspect-ratio:1; border-radius:50% }
+  .poster figcaption { position:absolute; top:calc(100% + 5px); left:0; right:0 }
+  .hero,.lineup { display:grid; gap:5px }
+  .hero { grid-template-columns:1fr 1.95fr 1fr }
+  .hero .unit:nth-child(2) { background:#5b3e72; color:#fff }
+  .lineup { grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(2,1fr) }
+  .main-card { width:40%; justify-self:center }
+  .brand-box { display:grid; place-items:center; color:#59376b; font-size:10px }
+  .rules { padding:0; list-style:none; display:grid; gap:12px; margin:0 }
+  .rules li { border-bottom:1px solid #e5d8e8; padding:0 0 9px }
+  .rules strong { color:var(--purple); margin-right:6px }
+  .dates { display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
+  .date-sample { min-height:110px; display:grid; place-items:center; background:#2a2034; color:#fff4fc; padding:12px 6px; }
+  .date-sample b { font:400 41px/1 Georgia,serif; font-variant-numeric:lining-nums }
+  .date-sample small { font:600 11px/1.15 system-ui,sans-serif; letter-spacing:.05em; color:#e0c2ec }
+  .date-line { display:flex; gap:7px; align-items:center }
+  .date-line small { display:block }
+  .date-stagger { display:grid; grid-template-columns:auto 23px auto; align-items:center; gap:2px; }
+  .date-stagger b { font-size:32px; display:block }
+  .date-stagger > div:nth-child(3) b { font-size:43px }
+  .date-stagger i { height:39px; border-left:1px solid #dfc7e7; transform:rotate(30deg); justify-self:center }
+  .date-stagger > div:first-child { margin-top:-8px }
+  .date-stagger > div:last-child { margin-top:7px }
+  .date-stack { display:grid; justify-items:center; gap:2px }
+  .date-stack b { font-size:33px }
+  .date-stack hr { border:0; border-top:1px solid #705a7c; width:100%; margin:0 }
+  .mock { margin:0 9px 18px; background:repeating-linear-gradient(140deg,#ede3f2 0px,#ede3f2 4px,#e7dbec 4px,#e7dbec 8px); border:1px solid #cab8d1; padding:12px; position:relative }
+  .outer { padding:20px 15px; border:4px double #8a6b96; background:#faf5fc; position:relative }
+  .outer::before { content:''; width:11px; height:11px; background:#b096bc; rotate:45deg; position:absolute; left:-3px; top:47% }
+  .card { margin:0 auto; height:104px; background:linear-gradient(140deg,#bea8ca,#e0d5e5 62%,#c1acce); border:2px solid #81658e; position:relative }
+  .card-label,.time { position:absolute; padding:2px 5px; font-size:11px; background:#513767; color:white }
+  .card-label { left:50%; top:0; transform:translate(-50%,-30%); white-space:nowrap }
+  .card .live { left:-5px; bottom:-4px }
+  .card .meet { right:-5px; bottom:-4px }
+  .grid-on .poster::after,.grid-on .mock::after { content:''; position:absolute; inset:12px; z-index:3; pointer-events:none; background:linear-gradient(to right,transparent calc(50% - .5px),#9254a8 calc(50% - .5px),#9254a8 calc(50% + .5px),transparent calc(50% + .5px)),repeating-linear-gradient(to right,#956fa82b 0, #956fa82b 1px, transparent 1px,transparent 16.666%); border:1px dashed #9669a8; }
+  @media(max-width:650px) { main { padding-top:18px } header { grid-template-columns:1fr; gap:12px } button { justify-self:start } .structure,.edge { grid-template-columns:1fr; gap:22px } .dates { gap:8px } .date-sample b { font-size:27px } .date-stagger b { font-size:22px } .date-stagger > div:nth-child(3) b { font-size:32px } .date-sample small { font-size:9px } }
+  @media(max-width:460px) { .dates { grid-template-columns:1fr; gap:16px } }
+</style>
+<main>
+  <header>
+    <div><p class="brand">STARRY GRAPHIC DESIGN · 公开版</p><h1>活动海报版式参考板</h1><p class="intro">开稿先定网格与读序，精修再看字距、净空和遮挡。图中活动与排期为虚构内容。</p></div>
+    <button type="button" aria-pressed="false">显示参考网格</button>
+  </header>
+  <p style="margin:0 0 20px"><a href="cases/tideglass/index.html">看《TIDEGLASS》七团生日拼盘案例</a></p>
+
+  <section>
+    <h2>竖版拼盘海报骨架</h2>
+    <div class="structure">
+      <div class="poster" aria-label="A4 竖构图，人物居中，日期场地位于字标两侧，团卡和主办标识在下方">
+        <div class="portrait"><div class="face">脸部中心</div></div>
+        <div class="hero"><div class="unit">日期</div><div class="unit">主题字标</div><div class="unit">场地<br>时间</div></div>
+        <div class="unit">生日副标题</div>
+        <div class="lineup"><div class="unit">团卡 A</div><div class="unit">团卡 B</div><div class="unit">团卡 C</div><div class="unit">团卡 D</div><div class="unit">团卡 E</div><div class="unit">团卡 F</div></div>
+        <div class="unit main-card">主团卡</div>
+        <div class="brand-box">主办方标识</div>
+      </div>
+      <ul class="rules">
+        <li><strong>头部对轴</strong> 居中式主视觉按脸的视觉中心找轴。伸手和发饰可以偏，标题给表情和关键手势留空间。</li>
+        <li><strong>信息归位</strong> 左侧可放日期，右侧可放场地和时间。场地定组宽，OPEN 和 START 共左起线，两条时间数字靠同一右线。</li>
+        <li><strong>层级分明</strong> 先读主题和主角，再找日期地点，最后查阵容和时段。生日副标有自己的净空。团名比时段文字更醒目。</li>
+        <li><strong>主团单独承接</strong> 居中另起一行或跨栏，沿用相同的线条、时间签和阅读顺序。页脚给主办标识留实宽和上下间隔。</li>
+        <li class="micro">原创结构示意。A4 成品为 210 × 297 mm，分栏可按实际照片和内容调整。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>用实际净宽选日期结构</h2>
+    <div class="dates">
+      <figure><div class="date-sample"><div class="date-line"><b>03.06</b><div><small>2027</small><small>SAT</small></div></div></div><h3>横槽 · 主日期加旁注</h3><figcaption>年月日的视觉重量分明，适合比较横向的空间。</figcaption></figure>
+      <figure><div class="date-sample"><div class="date-stagger"><div><b>3</b><small>2027</small></div><i></i><div><small>SAT</small><b>06</b></div></div></div><h3>方槽 · 斜线错层</h3><figcaption>月份放左上，日号落右下。小注记贴住两端空档。</figcaption></figure>
+      <figure><div class="date-sample"><div class="date-stack"><small>MAR 2027</small><hr><b>06</b><small>SAT</small></div></div><h3>窄槽 · 月、日、星期纵叠</h3><figcaption>适合窄高的边槽，留足组内行距。</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>团卡与外框按真实边缘量净空</h2>
+    <div class="edge">
+      <div class="mock" aria-label="独立暗纹在外框下，团名压住图框上沿，LIVE 和 MEET 标签位于团卡下缘">
+        <div class="outer"><div class="card"><div class="card-label">团队名称</div><div class="time live">LIVE 18:00</div><div class="time meet">MEET 18:45</div></div></div>
+      </div>
+      <ul class="rules">
+        <li><strong>团照铺满</strong> 等比摆放，检查左右是否露底、边缘成员是否被切。遇到难裁照片先试换开窗、跨栏或补背景。</li>
+        <li><strong>有意压叠</strong> 团名牌压照片上沿，LIVE／MEET 适当出框。量距时算进标签、框饰、飘带和投影最外点。</li>
+        <li><strong>框外底纹</strong> 单独垫在外框和前景下面，沿框的可见边缘裁出。着重检查转角、侧边和底部前景的接缝。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<script>
+  const toggle = document.querySelector('button');
+  toggle.addEventListener('click', () => {
+    const active = document.body.classList.toggle('grid-on');
+    toggle.setAttribute('aria-pressed', String(active));
+    toggle.textContent = active ? '隐藏参考网格' : '显示参考网格';
+  });
+</script>
+</html>
