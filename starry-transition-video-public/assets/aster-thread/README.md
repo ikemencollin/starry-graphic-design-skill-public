@@ -1,48 +1,46 @@
-# TIDEGLASS 01 · Aster Thread
+# TIDEGLASS · 01 Aster Thread
 
-[观看 9 秒样片](preview.mp4) · 1920 × 1080 · 30p · H.264 / BT.709 · 无音轨
+[观看 12 秒出场片](preview.mp4) · MIRA Birthday Special 虚构演示。1920 × 1080，30p，360 帧，48 kHz 立体声。演出、照片与艺人均用于示例。
 
-这是一张虚构的演出出场卡。水光、玻璃浪带、珍珠、轨道和旋转晶体均由 [着色器](glass.frag) 逐帧绘制。[渲染脚本](render.py) 根据文字的实际轮廓排版，用三张独立蒙版控制换幕。可以单独试换演出名、艺人名和编号。
+## 三幕与音乐
 
-## 三幕如何衔接
+| 时间 | 画面和音乐 |
+|---|---|
+| 0–3 秒 | 金属活动字标与生日副标。旋转晶体随上行音效推近，在第 90 帧的重音打开。 |
+| 3–6 秒 | NEXT ARTIST 与 01 先停稳，再由玻璃浪带从左向右遮挡。 |
+| 6–10.4 秒 | 第 180 帧主拍揭开三人公式照。相框与团名牌依次入场，两侧保留玻璃浪带、珍珠与轨道动效。 |
+| 10.4–12 秒 | 伴随收束和弦和尾响，由外向内收光，末尾落黑。 |
 
-帧从 0 开始，表内含首尾帧。
+## 换图与换字
 
-| 帧 | 画面 | 现场检查 |
-| --- | --- | --- |
-| 0–83 | 深蓝海面上亮出 TIDEGLASS。第 56 帧开始收字，第 78 帧晶体推近、亮度达峰。 | 核对开场字标与晶体的净距。 |
-| 84–137 | 晶体退回，NEXT ARTIST 和出场编号落稳，色调转向浅紫。 | 第 112 帧核对编号，确认侧屏没有切掉文字。 |
-| 138–269 | 浪带从左至右擦出 Aster Thread。第 164 帧起保留完整名牌至末帧，约 3.53 秒。 | 核对长名字、底行与最亮的浪尖。末帧可直接切现场。 |
+编辑 `show.json`，保持 UTF-8。文件名从 `assets/` 开始计算。替换素材时保留原文件，给新文件单独命名。将 `artist`、`act` 与同一行出演信息一起修改。标题、相框与铭牌分别使用透明 PNG。
 
-## 在本地重制
+公式照按比例铺满。先试 `crop_zoom` 为 1，再按脸部和手势调整。取景中心 `crop_focus` 的两个数字在 0 到 1 之间，分别控制横向和纵向的剩余裁切分配，纵向为 0 时优先保留顶部。本例使用 [公开案例的排期](https://github.com/ikemencollin/starry-graphic-design-skill-public/blob/v1.8-public/starry-graphic-design-public/assets/cases/tideglass/schedule.json) 第一组，直接采用原 AI 公式照、字标、框与名牌。[素材记录](https://github.com/ikemencollin/starry-graphic-design-skill-public/blob/v1.8-public/starry-graphic-design-public/assets/cases/tideglass/generation-notes.md) 可查原素材来源。
 
-播放成片无需安装依赖。重新渲染需要 Python、支持 OpenGL 3.3 的图形环境，以及带 libx264 的 FFmpeg。运行前让终端能直接执行 `ffmpeg`。示例在 Windows、Python 3.14、ModernGL 5.13 与 Pillow 13 下验证。Linux 无窗口环境可加 `--egl`，需已配置 EGL。
+`assets/Cue.wav` 为这条短片用 Sound 生成的原创器乐配乐，已随渲染工程放入。片中保留原速，首尾做极短淡入淡出。换音时用长度匹配的音频，在 `glass.frag` 核对第 90、180 帧的转场峰值和收尾时机。
 
-默认字形使用 Bodoni Moda 正体与斜体可变字体、Inter Medium。包内不含字体文件。可用 `--roman`、`--italic` 和 `--sans` 分别指定有使用权的本地字体文件。默认文件名见脚本开头。换成中文时请为相应字形指定支持中文的字体。
+## 重制
 
-在脚本目录执行以下命令。先看第三幕的一帧，再渲染全片。
+使用 Python 3.10 以上、OpenGL 3.3 以上及可调用 libx264 与 AAC 编码器的 FFmpeg。默认字体为 Bodoni Moda 可变正体、斜体与 Inter Medium，文件名见脚本开头。包内没有字体。可用 `--roman`、`--italic`、`--sans` 分别指定本地字体路径。第一段艺名用斜体，空格后的部分用正体。换字后先试帧检查字宽和位置。
+
+在此目录运行以下命令。
 
 ```sh
 python -m pip install Pillow moderngl
-python render.py --still 175 --out card.png
-python render.py --out render.mp4
+python render.py --frames 45 120 198 240 300 --out proof
+python render.py --out "TS01-Aster Thread.mp4"
 ```
 
-换成另一组虚构艺人时，使用同样的参数试帧和导出。
+选择新的输出名可以保留上一版。脚本只在显式传入 `--force` 时覆盖已有文件。换画幅或用于现场时，另按屏幕拼接图、播放机、音频路由与切场指令验收。
+
+## 核对随包样片
+
+将 `preview.mp4` 复制到一个空的 `screen` 文件夹，取名为 `TS01-Aster Thread.mp4`。将这个文件夹放到 `starry-transition-video-public` 的旁边。在技能根目录运行以下命令。
 
 ```sh
-python render.py --show TIDEGLASS --artist "Paper Parade" --number 02 --still 189 --out check02.png
-python render.py --show TIDEGLASS --artist "Paper Parade" --number 02 --out cue02.mp4
+python scripts/check_show.py ../screen assets/aster-thread/single.json --decode
 ```
 
-默认保留已有输出，明确需要覆盖时加 `--force`。活动名最多 20 个字符，艺人名最多 36 个字符，编号最多 4 个字符。艺人名按第一个空格分成斜体与正体两段。长名会等比缩小，正式播放前请在目标观看距离复核可读性。实际屏幕的接缝、遮挡和切换时机需现场确认。
+[单条验收清单](single.json)指定 360 帧、单音轨、片尾至少 5 帧落黑，抽取第 240 帧辅助核对。通过后再听第 3 秒和第 6 秒的重拍，看三人是否齐全、名牌是否遮脸。整场演出排期留在海报上，本片左右两边只保留背景动效。
 
-## 用随附成片跑一次验收
-
-在技能目录旁新建空目录 `screen`，把 `preview.mp4` 复制进去，命名为 `TS01-Aster Thread.mp4`。在技能根目录运行以下命令。
-
-```sh
-python scripts/check_show.py "../screen" assets/aster-thread/single.json --decode
-```
-
-本例用[单条清单](single.json)检查 270 帧、无音轨和第 188 帧的落版。命令成功时报告应显示 `ok` 与 `decoded` 都为 `true`，`pending` 和 `errors` 为空。另附的 `references/show.example.json` 是独立的批量演练，含待机、暂缓和不同帧数，不适用于本条成片。
+[批量清单](../../references/show.example.json)另有独立练习规格，不能用于此条样片。

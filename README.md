@@ -1,8 +1,8 @@
-# STARRY 平面设计与视频 · 公开版 v1.8
+# STARRY 平面设计与视频 · 公开版 v1.8.1
 
 三套独立安装的 Codex 技能，配一组虚构演出案例。可以从一张公式照开始做招募海报，也可以直接看舞台出场片或试排发行预告。
 
-**[下载完整安装包](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v1.8-public/STARRY-Design-Video-Skills-v1.8-public.zip)**　·　[9 秒无声样片](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v1.8-public/Aster-Thread-TS01.mp4)　·　[招募海报](docs/aster-thread.jpg)　·　[版本说明](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/tag/v1.8-public)
+**[下载完整安装包](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v1.8.1-public/STARRY-Design-Video-Skills-v1.8.1-public.zip)**　·　[12 秒有声样片](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v1.8.1-public/Aster-Thread-TS01-v3.mp4)　·　[招募海报](docs/aster-thread.jpg)　·　[版本说明](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/tag/v1.8.1-public)
 
 | 任务 | 技能与入口 | 解压后可以试什么 |
 |---|---|---|
@@ -26,9 +26,9 @@
 
 ### 02　出场提示如何变成名牌
 
-[![Aster Thread 舞台名牌](docs/aster-thread-stage.jpg)](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v1.8-public/Aster-Thread-TS01.mp4)
+[![Aster Thread 舞台名牌](docs/aster-thread-stage.jpg)](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v1.8.1-public/Aster-Thread-TS01-v3.mp4)
 
-TIDEGLASS 字标、出场提示与第一组艺名共 270 帧。按[三幕说明](starry-transition-video-public/assets/aster-thread/README.md)逐帧检查换字，再用单条清单验收 MP4。随附 Python 与 GLSL 源码，播放无需安装渲染工具。重制需要本地字体、OpenGL 环境和 FFmpeg。
+TIDEGLASS 字标、出场提示与艺人卡共 360 帧。第 6 秒随配乐重拍揭开三人公式照，团名落在相框下沿。按[三幕说明](starry-transition-video-public/assets/aster-thread/README.md)逐帧检查换字，再用单条清单验收 MP4。随附 Python 与 GLSL 源码，播放无需安装渲染工具。重制需要本地字体、OpenGL 环境和 FFmpeg。
 
 ### 03　把揭晓帧和试听入点分开
 
@@ -46,4 +46,4 @@ TIDEGLASS 字标、出场提示与第一组艺名共 270 帧。按[三幕说明]
 
 > 用 $starry-album-release-video-public 排一版横屏发行预告。把公告日与上线日分开，留出前导和片尾。
 
-所有新增示例中的组合、演出、招募和发行均为虚构。示例不开放报名，不含音乐、字体文件或商业剪辑工程。实际制作请使用获准使用的图片、标识、字体与录音。
+所有新增示例中的组合、演出、招募和发行均为虚构。示例不开放报名。舞台转场附原创配乐和渲染源码，未附字体文件或商业剪辑工程。实际制作请使用获准使用的图片、标识、字体与录音。

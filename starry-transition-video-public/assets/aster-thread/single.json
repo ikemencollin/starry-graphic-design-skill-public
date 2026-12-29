@@ -6,14 +6,16 @@
   "fps": "30/1",
   "codec": "h264",
   "pixel_format": "yuv420p",
-  "frames": 270,
-  "hold_frame": 188,
-  "audio": "silent",
+  "frames": 360,
+  "hold_frame": 240,
+  "audio": "required",
   "acts": [
     [
       "TS01",
       "Aster Thread"
     ]
   ],
-  "pending": []
+  "pending": [],
+  "audio_start_tolerance_ms": 2,
+  "black_tail_min": 5
 }

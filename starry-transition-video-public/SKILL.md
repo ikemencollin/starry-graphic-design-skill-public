@@ -2,7 +2,7 @@
 name: starry-transition-video-public
 description: 为现场演出制作舞台待机循环、出场转场和艺人名牌。用于按出演顺序编排 TS 编号、拆解三幕分镜、制作可换图的分层序列、补片、核对现场播放目录及验收导出视频。
 metadata:
-  version: "1.0-public"
+  version: "1.1-public"
 ---
 
 # 舞台待机与出场转场
@@ -25,4 +25,6 @@ metadata:
 
 ## 先试一条
 
-用 [Aster Thread 三幕样片](assets/aster-thread/preview.mp4)演练一次出场。按[逐帧说明和重制方法](assets/aster-thread/README.md)检查亮度峰值、换字时机和名牌停留。它是 9 秒的无声文字版，附[单条验收清单](assets/aster-thread/single.json)。真实项目需要公式照时，在第三幕为人物另留空间。
+播放 [Aster Thread 三幕样片](assets/aster-thread/preview.mp4)，对照[分镜、换图与重制方法](assets/aster-thread/README.md)。本例为 12 秒带配乐的出场片。第 3 秒转到出场提示，第 6 秒揭开三人公式照，团名牌接住画面下沿。用[单条验收清单](assets/aster-thread/single.json)检查视频与音轨。
+
+演出顺序用于核对组别和编号。左右两侧是否展示时段要看现场需求。以介绍艺人为主时，优先保留公式照和团名，让演出表承担排期查询。按交付要求区分有配乐的出场片与无声待机。

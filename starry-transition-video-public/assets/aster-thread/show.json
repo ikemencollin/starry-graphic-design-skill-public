@@ -1,0 +1,12 @@
+{
+  "act": "01",
+  "artist": "Aster Thread",
+  "event": "MIRA  BIRTHDAY  SPECIAL",
+  "photo": "aster-thread.jpg",
+  "title": "new-title.png",
+  "frame": "cast-frame.png",
+  "plate": "nameplate.png",
+  "music": "Cue.wav",
+  "crop_zoom": 1.23,
+  "crop_focus": [0.50, 0.0]
+}

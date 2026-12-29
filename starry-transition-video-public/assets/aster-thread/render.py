@@ -1,137 +1,113 @@
-"""Render an original silent stage cue. See README.md for the frame map."""
+"""TIDEGLASS concert opener. 360 frames at 30 Hz, GLSL 330 and stereo audio."""
 from pathlib import Path
-import argparse
-import shutil
-import subprocess
-import sys
-
+import sys, subprocess, argparse, shutil, json
 import moderngl as gl
 from PIL import Image, ImageDraw, ImageFont
-
-HERE = Path(__file__).resolve().parent
-W, H, FPS, FRAMES = 1920, 1080, 30, 270
-S = 2  # Oversample the ink bounds before creating the text masks.
-ROMAN = "BodoniModa-VariableFont_opsz,wght.ttf"
-ITALIC = "BodoniModa-Italic-VariableFont_opsz,wght.ttf"
-SANS = "Inter-Medium.ttf"
-
-
-def lettering(args):
-    """Layout from visible glyphs, so overhanging italic capitals stay centered."""
-    def mask(text, font_path, size, spacing=0):
-        font = ImageFont.truetype(font_path, size * S)
-        if Path(font_path).name in {ROMAN, ITALIC}:
-            font.set_variation_by_axes([500, 22])
-        parts = list(text) if spacing else [text]
-        advance = [font.getlength(t) + S * spacing for t in parts]
-        im = Image.new('L', (int(sum(advance)) + size * 2 * S, size * 3 * S))
-        d = ImageDraw.Draw(im)
-        x = size * S
-        for t, dx in zip(parts, advance):
-            d.text((x, 2 * size * S), t, font=font, fill=255, anchor='ls')
-            x += dx
-        box = im.getbbox()
-        if box is None:
-            raise ValueError('Empty text')
-        return im.crop(box), 2 * size * S - box[1]
-
-    def card(words, sub, width, y, sub_y, small_size=34):
-        out = Image.new('L', (W, H))
-        parts = [mask(t, f, z, k) for t, f, z, k in words]
-        gap = 45 * S
-        # Align a shared baseline even if just one word contains a descender.
-        baseline = max(top for _, top in parts)
-        height = baseline + max(m.height - top for m, top in parts)
-        row = Image.new('L', (sum(m.width for m, _ in parts) + gap*(len(parts)-1), height))
-        x = 0
-        for part, top in parts:
-            row.paste(part, (x, baseline - top))
-            x += part.width + gap
-        for im, max_width, cy, max_height in [
-            (row, width, y, 208), (mask(sub, args.sans, small_size, 11)[0], 100 if sub_y == 693 else 494, sub_y, 40)
-        ]:
-            scale = min(max_width/im.width, max_height/im.height, 1/S)
-            im = im.resize((max(1, round(im.width*scale)), max(1, round(im.height*scale))), Image.Resampling.LANCZOS)
-            out.paste(im, ((W-im.width)//2, cy-im.height//2))
-        return out
-
-    first, _, last = args.artist.strip().partition(' ')
-    name = [(first, args.italic, 270, 0)]
-    if last:
-        name.append((last, args.roman, 270, 0))
-    return Image.merge('RGB', [
-        card([(args.show.upper(), args.roman, 237, 5)], "IN CONCERT", 1370, 561, 755),
-        card([("NEXT ARTIST", args.roman, 175, 9)], args.number, 1150, 527, 693, 54),
-        card(name, args.show.upper() + "   /   " + args.number, 1420, 558, 769),
-    ])
-
+BASE=Path(__file__).resolve().parent
+W,H=1920,1080
+ROMAN="BodoniModa-VariableFont_opsz,wght.ttf"
+ITALIC="BodoniModa-Italic-VariableFont_opsz,wght.ttf"
+SANS="Inter-Medium.ttf"
+def letter_masks(cfg,args):
+    # Each separate mask is positioned by the bounds of the visible glyphs.
+    S=3
+    def textmask(text,fontfile,sz,spacing=0,weight=520):
+        face=ImageFont.truetype(str(fontfile),sz*S)
+        if Path(fontfile).name in (ROMAN,ITALIC):
+            face.set_variation_by_axes([weight,22])
+        strings=list(text) if spacing else [text]
+        step=[face.getlength(s)+spacing*S for s in strings]
+        m=Image.new("L",(int(sum(step))+sz*3*S,sz*4*S))
+        pen=ImageDraw.Draw(m)
+        x=sz*S
+        for txt,delta in zip(strings,step):
+            pen.text((x,sz*S*2),txt,255,font=face,anchor="ls")
+            x+=delta
+        bounds=m.getbbox()
+        if not bounds: raise ValueError("Missing lettering")
+        return (m.crop(bounds),sz*S*2-bounds[1])
+    def line(canvas,chunks,x,y,w,h,gap=0):
+        base=max(b for _,b in chunks)
+        below=max(a.height-b for a,b in chunks)
+        m=Image.new("L",(sum(a.width for a,b in chunks)+(len(chunks)-1)*gap*S,base+below))
+        px=0
+        for a,b in chunks:
+            m.paste(a,(px,base-b))
+            px+=a.width+gap*S
+        sc=min(w/m.width,h/m.height,1/S)
+        m=m.resize((round(m.width*sc),round(m.height*sc)),Image.Resampling.LANCZOS)
+        canvas.paste(m,(x-m.width//2,y-m.height//2))
+    subtitle,second,band=[Image.new("L",(W,H)) for _ in range(3)]
+    line(subtitle,[textmask(cfg['event'],args.sans,40,9)],960,835,745,35)
+    line(second,[textmask('NEXT ARTIST',args.roman,176,10,585)],960,527,1180,160)
+    line(second,[textmask(cfg['act'],args.sans,56,10)],960,693,105,48)
+    head,_,last=cfg['artist'].strip().partition(' ')
+    parts=[textmask(head,args.italic,162,0,605)]
+    if last: parts.append(textmask(last,args.roman,162,0,605))
+    line(band,parts,960,876,798,92,33)
+    return Image.merge("RGB",[subtitle,second,band])
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--artist", default="Aster Thread")
-    p.add_argument("--show", default="TIDEGLASS")
-    p.add_argument("--number", default="01")
-    p.add_argument("--roman", default=ROMAN)
-    p.add_argument("--italic", default=ITALIC)
-    p.add_argument("--sans", default=SANS)
-    p.add_argument("--out", type=Path, default=Path("render.mp4"))
-    p.add_argument("--still", type=int, choices=range(FRAMES), metavar="0..269",
-                   help="Render one PNG frame. Specify --out filename.png.")
-    p.add_argument("--egl", action="store_true", help="Use the EGL backend on Linux.")
-    p.add_argument("--force", action="store_true", help="Replace an existing output file.")
-    args = p.parse_args()
-    if args.out.exists() and not args.force:
-        p.error("Choose a new --out file or pass --force to replace it.")
-    if not args.show.strip() or not args.number.strip() or not args.artist.strip() or len(args.artist) > 36 or len(args.show) > 20 or len(args.number) > 4:
-        p.error('Use a short display name, title and cue number.')
-    if args.out.suffix.lower() != ('.png' if args.still is not None else '.mp4'):
-        p.error('Use .png with --still, .mp4 otherwise.')
-    try:
-        masks_image = lettering(args)
-    except OSError as exc:
-        sys.exit(f"Could not load the fonts. Set --roman, --italic and --sans to local font files ({exc}).")
-    ctx = gl.create_standalone_context(require=330, **({"backend": "egl"} if args.egl else {}))
-    program = ctx.program(vertex_shader="""#version 330
-        void main() {
-            vec2 p=vec2(gl_VertexID==1 ? 3.0 : -1.0, gl_VertexID==2 ? 3.0 : -1.0);
-            gl_Position=vec4(p,0.,1.);
-        }""", fragment_shader=(HERE / 'glass.frag').read_text(encoding='utf-8'))
-    frame = ctx.simple_framebuffer((W, H), components=4)
-    frame.use()
-    vao = ctx.vertex_array(program, [])
-    masks = ctx.texture((W,H), 3, masks_image.tobytes())
-    masks.repeat_x = masks.repeat_y = False
-    masks.use(location=0)
-    program["ink"].value = 0
-
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--config",type=Path,default=BASE/'show.json')
+    ap.add_argument("--out",type=Path,default=Path("TS01-Aster Thread.mp4"))
+    ap.add_argument("--roman",default=ROMAN)
+    ap.add_argument("--italic",default=ITALIC)
+    ap.add_argument("--sans",default=SANS)
+    ap.add_argument("--egl",action="store_true")
+    ap.add_argument("--frames",type=int,nargs='+',help="Write proof frames to the output directory instead of a video.")
+    ap.add_argument("--force",action="store_true")
+    args=ap.parse_args()
+    cfg=json.loads(args.config.read_text('utf-8-sig'))
+    root=args.config.resolve().parent/'assets'
+    if not args.frames and args.out.exists() and not args.force:ap.error("Please choose a new path or use --force.")
+    if not args.frames and args.out.suffix.lower()!='.mp4':ap.error("Output must be MP4")
+    if args.frames and any(i<0 or i>=360 for i in args.frames):ap.error("Frames must be between 0 and 359")
+    if not args.frames and not shutil.which("ffmpeg"):ap.error("FFmpeg is required on PATH")
+    if not 1.0<=cfg['crop_zoom']<=3.0 or not all(0<=z<=1 for z in cfg['crop_focus']):ap.error('Invalid crop parameters')
+    ctx=gl.create_standalone_context(require=330,**({'backend':'egl'} if args.egl else {}))
+    program=ctx.program(vertex_shader="""#version 330
+    void main(){vec2 p=vec2(gl_VertexID==1 ? 3.0 : -1.0,gl_VertexID==2 ? 3.0 : -1.0); gl_Position=vec4(p,0.,1.);}
+    """,fragment_shader=(BASE/'glass.frag').read_text('utf8'))
+    canvas=ctx.simple_framebuffer((W,H),components=4)
+    canvas.use()
+    vao=ctx.vertex_array(program,[])
+    textures=[]
+    def attach(name,im):
+        tex=ctx.texture(im.size,len(im.getbands()),im.tobytes())
+        tex.repeat_x=tex.repeat_y=False
+        tex.build_mipmaps()
+        tex.filter=(gl.LINEAR_MIPMAP_LINEAR,gl.LINEAR)
+        textures.append(tex)
+        program[name].value=len(textures)-1
+    attach('ink',letter_masks(cfg,args))
+    for name,slot in [('portrait','photo'),('badge','title'),('border','frame'),('plaque','plate')]:
+        with Image.open(root/cfg[slot]) as im:
+            attach(name,im.convert('RGB' if name=='portrait' else 'RGBA'))
+    for j,tex in enumerate(textures):tex.use(location=j)
+    program['focus'].value=tuple(cfg['crop_focus'])
+    program['cropZoom'].value=cfg['crop_zoom']
     def render(i):
-        program["frame"].value = float(i)
+        program['frame'].value=float(i)
         vao.render(vertices=3)
-        # The GLSL coordinate system intentionally puts the first row at the top.
-        return frame.read(components=3, alignment=1)
-
-    if args.still is not None:
-        Image.frombytes("RGB", (W,H), render(args.still)).save(args.out)
+        return canvas.read(components=3,alignment=1)
+    if args.frames:
+        args.out.mkdir(parents=True,exist_ok=True)
+        for i in args.frames:
+            dest=args.out/f'f{i:03}.png'
+            if not args.force and dest.exists():ap.error("Frame exists")
+            Image.frombytes("RGB",(W,H),render(i)).save(dest)
         return
-    if not shutil.which("ffmpeg"):
-        sys.exit("Install FFmpeg with libx264 and put it on PATH.")
-    command = [
-        "ffmpeg", "-y" if args.force else "-n", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-        "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-an", "-map_metadata", "-1",
-        "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
-        "-colorspace", "bt709", "-color_trc", "bt709", "-color_primaries", "bt709",
-        "-c:v", "libx264", "-threads", "6", "-preset", "medium", "-crf", "16",
-        "-movflags", "+faststart", str(args.out),
-    ]
-    with subprocess.Popen(command, stdin=subprocess.PIPE) as ffmpeg:
-        for i in range(FRAMES):
-            ffmpeg.stdin.write(render(i))
-            if i % 30 == 29:
-                print(f"{i+1}/{FRAMES}", flush=True)
-        ffmpeg.stdin.close()
-        if ffmpeg.wait():
-            sys.exit("FFmpeg failed.")
-
-
-if __name__ == '__main__':
-    main()
+    cmd=['ffmpeg','-hide_banner','-v','error','-y' if args.force else '-n','-f','rawvideo','-pix_fmt','rgb24',
+         '-s','1920x1080','-framerate','30','-i','pipe:0','-i',str(root/cfg['music']),
+         '-map','0:v','-map','1:a:0','-map_metadata','-1','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p',
+         '-af','atrim=duration=12,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.004,afade=t=out:st=11.84:d=0.16',
+         '-c:v','libx264','-crf','15','-threads','6','-preset','medium','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709',
+         '-c:a','aac','-ar','48000','-ac','2','-b:a','320k','-movflags','+faststart',str(args.out)]
+    with subprocess.Popen(cmd,stdin=subprocess.PIPE) as p:
+        for i in range(360):
+            p.stdin.write(render(i))
+            if i%60==59: print(i+1,flush=True)
+        p.stdin.close()
+        if p.wait():sys.exit('FFmpeg failed')
+if __name__=='__main__':main()
