@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>情绪版与选片</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 3vw 4rem;background:#101113;color:#f5f2eb;font:16px/1.5 Arial,"Microsoft YaHei",sans-serif}
+h1{font-size:clamp(28px,4vw,64px);margin:1.2rem 0 0}h2{margin:2.5rem 0 .4rem;font-size:26px}p{color:#c5c6c8;margin:.4rem 0 1rem}
+nav,header,footer{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}nav{position:sticky;top:0;background:#101113f7;z-index:2;padding:.7rem 0;border-block:1px solid #4b4c50}
+button,a{color:inherit;font:inherit;cursor:pointer}button{background:#292b2f;padding:.38rem .8rem;border:0}button:hover,a:hover{color:#ff7469}
+strong,output{color:#ff6156}#ids{flex:1;min-width:8em;max-height:3em;overflow:auto;user-select:all}
+section{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:1rem;margin-top:1rem}
+article{display:flex;flex-direction:column;gap:.55rem;padding-bottom:1rem}article p{font-size:.86rem;margin:0}footer{margin-top:auto;font-size:.92rem;justify-content:space-between}
+.zoom{width:100%;padding:0;background:#08090a}.zoom img{display:block;width:100%;height:clamp(240px,24vw,460px);object-fit:contain}
+[aria-pressed=true]{background:#df3a30;color:white}article:has([aria-pressed=true]) img{outline:2px solid #ff554a}
+dialog{background:#151618;color:white;width:min(94vw,1400px);max-height:96dvh;border:1px solid #494949}dialog::backdrop{background:#000e}
+dialog img{display:block;width:100%;height:67dvh;object-fit:contain;margin:.65rem 0}header{justify-content:space-between}#caption{flex:1}
+</style>
+<h1></h1><p id="sub"></p>
+<nav><button id="toggle"></button><button id="copy">复制编号</button><span id="ids"></span><output></output></nav>
+<main></main>
+<dialog><header><button id="prev">←</button><b id="caption"></b><button id="next">→</button><button id="close">关闭</button></header>
+<img id="full" alt=""><p id="desc"></p><footer><button id="take"></button><a id="source" target="_blank" rel="noreferrer">查看来源 ↗</a></footer></dialog>
+<script type="application/json" id="data">__BOARD_JSON__</script>
+<script>
+const $=q=>document.querySelector(q), d=JSON.parse($('#data').textContent), byId=new Map(d.items.map(i=>[i.id,i]))
+const key='starry.public.selection.'+d.key, picked=new Set(), viewer=$('dialog')
+let only=false, current, seq=[], oldY=0
+try{for(const id of JSON.parse(localStorage.getItem(key)||'[]')) if(byId.has(id))picked.add(id)}catch{}
+document.title=$('h1').textContent=d.title
+$('#sub').textContent=d.items.length+' 张 · 点图放大，方向键切换，空格选取。可跨组选择并复制编号。'
+function add(el,tag,text=''){const a=document.createElement(tag);a.textContent=text;el.append(a);return a}
+function link(a,i){a.hidden=!i.link;if(i.link){a.href=i.link;a.rel='noreferrer';a.target='_blank'}else a.removeAttribute('href')}
+function sync(){
+  $('#toggle').textContent=(only?'返回全部':'只看已选')+'  '+picked.size
+  $('#ids').textContent=[...picked].join('、')
+  $('output').textContent=''
+  document.querySelectorAll('[data-id]').forEach(b=>{
+    const on=picked.has(b.dataset.id)
+    b.textContent=on?'✓ 已选':'＋ 选取'
+    b.setAttribute('aria-pressed',String(on))
+  })
+}
+function pick(id){
+  if(picked.has(id))picked.delete(id);else picked.add(id)
+  try{localStorage.setItem(key,JSON.stringify([...picked]))}catch{}
+  if(only)render();else sync()
+  if(only && viewer.open && !picked.has(id)){
+    const at=seq.indexOf(id)
+    seq=[...picked]
+    if(seq.length)show(seq[at%seq.length],seq);else viewer.close()
+  }
+}
+function show(id,ids){
+  current=id;seq=ids
+  const i=byId.get(id)
+  $('#caption').textContent=id+'　'+i.label
+  $('#full').src=i.image;$('#full').alt=i.label
+  $('#desc').textContent=i.note
+  link($('#source'),i)
+  $('#take').dataset.id=id
+  sync()
+  if(!viewer.open)viewer.showModal()
+}
+function render(){
+  const base=$('main');base.replaceChildren()
+  for(const group of only?[{title:'已选图片',note:picked.size?'':'返回全部，选择想一起比较的图片。',ids:[...picked]}]:d.groups){
+    add(base,'h2',group.title);if(group.note)add(base,'p',group.note)
+    const grid=add(base,'section')
+    for(const id of group.ids){
+      const i=byId.get(id), card=add(grid,'article'), z=add(card,'button'), img=add(z,'img')
+      z.className='zoom';z.onclick=()=>show(id,group.ids)
+      img.alt=i.label;img.src=i.image
+      add(card,'strong',id+'　'+i.label);if(i.note)add(card,'p',i.note)
+      const row=add(card,'footer'), b=add(row,'button','')
+      b.dataset.id=id;b.onclick=()=>pick(id)
+      if(i.link)link(add(row,'a','来源 ↗'),i)
+    }
+  }
+  sync()
+}
+$('#toggle').onclick=()=>{if(!only)oldY=scrollY;only=!only;render();scrollTo(0,only?0:oldY)}
+$('#copy').onclick=async()=>{
+  const n=$('#ids')
+  if(!picked.size){$('output').textContent='先选图';return}
+  try{await navigator.clipboard.writeText(n.textContent);$('output').textContent='已复制'}
+  catch{getSelection().selectAllChildren(n);$('output').textContent='请复制选中的编号'}
+}
+function step(n){show(seq[(seq.indexOf(current)+n+seq.length)%seq.length],seq)}
+$('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1)
+$('#take').onclick=()=>pick(current);$('#close').onclick=()=>viewer.close()
+viewer.onkeydown=e=>{
+  if(e.key==='ArrowRight')step(1)
+  if(e.key==='ArrowLeft')step(-1)
+  if(e.key===' '){e.preventDefault();if(!e.repeat)pick(current)}
+}
+render()
+</script></html>

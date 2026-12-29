@@ -1,3 +1,4 @@
 interface:
   display_name: "STARRY 平面设计与监修 · 公开版"
-  short_description: "活动海报、版式网格、日期排版、人物构图、团卡、印制与设计监修"
+  short_description: "从情绪版和选片到招募海报、贩售图、多画板局部改稿与印制验收"
+  default_prompt: "用 $starry-graphic-design-public 检查我提供的画面，先说明阅读顺序与改动范围。"

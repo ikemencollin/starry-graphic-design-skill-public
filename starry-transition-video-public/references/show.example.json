@@ -1,0 +1,18 @@
+{
+  "size": [1920, 1080],
+  "fps": "30/1",
+  "codec": "h264",
+  "pixel_format": "yuv420p",
+  "frames": 240,
+  "hold_frame": 180,
+  "audio": "silent",
+  "loop": "Holding.mp4",
+  "loop_frames": 360,
+  "loop_audio": "silent",
+  "acts": [
+    ["TS01", "Aster Thread"],
+    ["TS02", "Paper Parade"],
+    ["TS03", "Soda Atlas"]
+  ],
+  "pending": ["TS02"]
+}

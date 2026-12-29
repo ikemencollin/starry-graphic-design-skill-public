@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aster Thread · 新成员招募版式研究</title>
+<link rel="stylesheet" href="poster.css">
+<header>
+ <div><h1>Aster Thread <i>招募海报</i></h1><p>虚构企划，公式照由 AI 生成。试着只改截止日，再用辅助线检查图文位置。</p></div>
+ <nav aria-label="版面实验">
+  <button id="grid" aria-pressed="false">辅助线</button><button id="date" aria-pressed="false">改期对照</button><button id="ink" aria-pressed="false">隐藏装饰</button>
+ </nav>
+</header>
+<main>
+ <div class="frame">
+  <article id="poster" aria-label="Aster Thread 招募海报">
+   <div class="top"><span>THE SPRING ISSUE</span><em>✳</em><span>OPEN AUDITION</span><em>✳</em><span>VOL. 01　/　2027</span></div>
+   <div class="word"><i>Aster</i> Thread</div>
+   <div class="photo"><img src="../tideglass/media/groups/aster-thread.jpg" alt="三位穿浅杏色绣花裙的虚构成员在复古客厅合影"></div>
+   <svg class="ornaments" viewBox="0 0 1000 1414" aria-hidden="true">
+    <defs>
+     <g id="petal" fill="currentColor">
+      <path d="M-3-7 Q-16-22-9-50 Q-6-64 0-63 Q8-63 10-47 Q14-22 3-7Z"/>
+      <path d="M0-11Q-2-31 0-53Q2-31 0-11" fill="var(--petal-ink,var(--paper))"/>
+     </g>
+     <g id="bloom"></g>
+     <g id="leaf"><path d="M0 0Q-5-38 21-62Q30-10 0 0" fill="currentColor"/><path d="M0 0L17-49" fill="none" stroke="var(--paper)" stroke-width="1.6"/></g>
+     <g id="sprig">
+      <path d="M-22 189 Q80 80 58 12 M2 161Q76 67 153 85 M13 146Q28 88-13 51 M46 113Q71 87 74 48" stroke="currentColor" stroke-width="3" fill="none"/>
+      <use href="#leaf" transform="translate(48 94) rotate(-54) scale(.95)"/>
+      <use href="#leaf" transform="translate(91 88) rotate(84) scale(1.2)"/>
+      <use href="#leaf" transform="translate(112 82) rotate(20) scale(.82)"/>
+      <use href="#leaf" transform="translate(24 132) rotate(85) scale(1.45)"/>
+      <use href="#bloom" transform="translate(54 12) rotate(11)"/>
+      <use href="#bloom" transform="translate(161 84) scale(.72)"/>
+     </g>
+    </defs>
+    <g color="var(--paper)" style="--petal-ink:#8e4d3b">
+     <use href="#sprig" transform="translate(54 675) rotate(-5) scale(.78)"/>
+     <use href="#sprig" transform="translate(946 675) scale(-.78 .78) rotate(-5)"/>
+    </g>
+    <g color="var(--red)">
+     <use href="#bloom" transform="translate(81 141) rotate(-5) scale(.65)"/>
+     <use href="#bloom" transform="translate(919 141) rotate(5) scale(.65)"/>
+     <use href="#bloom" transform="translate(500 1313) scale(.37)"/>
+    </g>
+   </svg>
+   <div class="headline">新成员招募</div>
+   <section class="dates" aria-label="报名起止日期">
+    <div class="day"><b>03</b><i></i><b>06</b><small>2027<br>SAT.</small></div>
+    <div class="mid">ENTRY PERIOD<svg viewBox="0 0 174 22"><path d="M1 11H173M158 1L173 11L158 21" stroke="currentColor" fill="none" stroke-width="2"/></svg></div>
+    <div class="day end"><b id="month">04</b><i></i><b id="number">18</b><small>2027<br><span id="week">SUN.</span></small></div>
+   </section>
+   <section class="copy">
+    <div><h2>报名条件 <span>ELIGIBILITY</span></h2><p>年满 18 岁，喜欢唱歌或跳舞。<br>每周可参加两次排练，周末可演出。<br>欢迎第一次站上舞台的你。</p></div>
+    <div><h2>报名材料 <span>WHAT TO SEND</span></h2><p>简短自我介绍和可用的联系方式。<br>近期正面半身照与全身照各一张。<br>一分钟清唱或舞蹈视频一段。</p></div>
+   </section>
+   <div class="foot"><div>报名方式　春季招募表</div><div>截止当日 20:00 前提交</div></div>
+   <div class="strip">DESIGN STUDY　 /　 FICTIONAL PROJECT <span>演示用虚构企划　·　不开放报名</span></div>
+   <div id="guides" hidden><div></div><div></div><div></div></div>
+  </article>
+ </div>
+ <aside>
+  <h2>从公式照到招募图</h2>
+  <p>沿用《TIDEGLASS》第一组的 AI 公式照。奶油色取自绣裙，酒红取自家具暗部。把灯具和花束留在两侧，三个人的脸和手势都保留在照片里。</p>
+  <h3>01　先读人，再读动作</h3><p>团名与照片下沿的「新成员招募」分别占据上下两个重心。关掉花枝，看标题和日期能否独立撑起版面。</p>
+  <h3>02　辅助线看什么</h3><p>红色版心线约束相框、日期和页脚。蓝色中轴穿过两栏的间隙。两列中文从各自栏首起排，末行不用强行拉齐。</p>
+  <h3>03　只改截止日</h3><p>切换 4 月 18 日与 5 月 1 日。星期也要跟着改。看右边日期组以外有没有变化，再查改动区域内的数字、星期与留白。</p>
+  <output aria-live="polite"></output>
+  <a href="../tideglass/index.html">查看原活动海报 ↗</a>
+ </aside>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const p=$('poster'), box=p.parentElement
+function resize(){p.style.transform='scale('+box.clientWidth/1000+')'}
+new ResizeObserver(resize).observe(box);resize()
+for(let i=0;i<14;i++)$('bloom').innerHTML+='<use href="#petal" transform="rotate('+i*360/14+')"/>'
+$('bloom').innerHTML+='<circle r="8" fill="var(--petal-ink,currentColor)"/>'
+function toggle(id,fn){
+ const b=$(id)
+ b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));fn(on)}
+}
+toggle('grid',on=>$('guides').hidden=!on)
+toggle('ink',on=>document.querySelector('.ornaments').style.visibility=on?'hidden':'visible')
+toggle('date',on=>{
+ $('month').textContent=on?'05':'04';$('number').textContent=on?'01':'18';$('week').textContent=on?'SAT.':'SUN.'
+ document.querySelector('output').textContent=on?'改期稿　2027.05.01　星期六':'初稿　2027.04.18　星期日'
+})
+</script>
+</html>

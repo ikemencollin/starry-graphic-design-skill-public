@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass Tide · 分镜与强拍对位练习</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f2f3ed;--ink:#102e37;--teal:#146b66;--hair:#bac9c7;--accent:#a4f3d9;color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(1120px,92vw);margin:25px auto 50px}
+header, .head, .bar, .stamp{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.kicker,.stamp,.bar,.mini,.eyebrow{font:normal 12px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.095em}
+.kicker{font-weight:600}
+h1,h2,p{margin:0}h1{font:italic 46px/1.1 Georgia,serif}h2{font-size:20px;line-height:1.4;font-weight:600}
+.head{margin:24px 0 18px;flex-wrap:wrap;align-items:end}
+.head p{color:#456464}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:30px}
+#screen{position:relative;aspect-ratio:16/9;isolation:isolate;overflow:hidden;container-type:inline-size;color:#f4fff9;background:#05171e}
+.card{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 53% 41%,#1c5a60 0,#0c383f 28%,#08212c 61%,#02121c);overflow:hidden;isolation:isolate}
+.card[hidden]{display:none!important}
+.card:before,.card:after,.orb:before,.orb:after{content:"";position:absolute;display:block;z-index:-1;border-radius:50%;border:.15cqw solid #92e0cb7a;transform:rotate(-18deg);width:104%;height:74%;box-shadow:inset 0 .35cqw 1.3cqw #7adaca42,0 .25cqw 1.9cqw #16494961}
+.card:after{transform:rotate(-22deg) scale(1.11);border-color:#a3ede043}
+.orb{position:relative;width:38cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 60% 44%,#031421 19%,#094454bf 35%,transparent 61%),conic-gradient(from 150deg,#abeebb,#126777,#0e2941,#7eb8e5,#cef5d5,#41878f,#0b3648,#a8e7bb);box-shadow:inset 1.2cqw 1.6cqw 4cqw #e8ffeb4f,inset -1.7cqw -.9cqw 2cqw #bdf5d955,0 0 8cqw #48bea533;z-index:-1}
+.orb:before{width:92%;height:94%;top:2%;left:4%;transform:rotate(36deg);border-color:#e8ffff99}
+.orb:after{width:78%;height:85%;top:6%;left:12%;transform:rotate(-35deg);border-color:#84fae4ab}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5cqw}
+.center b, .cover b{font:400 13cqw/1 Georgia,serif;letter-spacing:-.045em;text-shadow:0 .5cqw 1.5cqw #00253399}
+.center span,.cover small,.track small{font:500 2cqw/1.3 system-ui,sans-serif;letter-spacing:.25em;text-transform:uppercase}
+.center i{position:absolute;bottom:5cqw;font:normal 1.7cqw/1.2 ui-monospace,monospace;letter-spacing:.25em}
+#track{display:grid;grid-template-columns:44% 1fr;align-content:center;padding:0 8%;gap:8%;width:100%;height:100%;background:radial-gradient(circle at 75% 18%,#265459,#071b28 65%)}
+#track:before,#track:after,#tail:before,#tail:after{display:none}
+.cover{display:grid;place-items:center;position:relative;width:100%;aspect-ratio:1;isolation:isolate;overflow:hidden;border:.1cqw solid #d1faec66;background:linear-gradient(142deg,#0e3341,#1c6a6a 55%,#062835)}
+.cover .orb{width:28cqw}
+.cover b{position:absolute;font-size:6cqw;font-style:italic}
+.cover small{position:absolute;bottom:2.8cqw;font-size:1.25cqw}
+.track{width:100%;font:400 3.3cqw/1.4 Georgia,serif}
+.track small{display:block;color:#c9f3e3;font-size:1.4cqw}
+.track hr{border:none;border-top:.1cqw solid #a4dbd860;margin:2.8cqw 0}
+.track em{display:block;color:#adfbdc;font-style:normal}
+.track span{display:inline-block;width:5cqw;font:normal 1.7cqw/1.5 ui-monospace,monospace}
+#tail{background:#05171e}
+#tail b{font-size:5cqw}
+.stamp{margin:11px 0 8px;letter-spacing:.02em;font-size:13px}
+#counter{font-size:16px;font-weight:600;color:var(--teal)}
+#strip{display:grid;grid-template-columns:60fr 60fr 60fr 282fr 30fr 48fr;gap:2px}
+#strip span{height:8px;background:#abc2be}#strip span:nth-child(2n){background:#849e9f}#strip .now{background:var(--teal) !important}
+input[type=range]{display:block;width:100%;height:22px;margin:4px 0;accent-color:var(--teal);cursor:pointer}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:transparent}
+button:hover{background:#d9e9e3}
+button:focus-visible,input:focus-visible{outline:3px solid #338873;outline-offset:2px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);margin-top:9px;gap:4px}
+nav button{padding:8px 2px;border-top:1px solid var(--hair);font-size:14px}
+nav small{display:block;font:normal 12px/1.6 ui-monospace,monospace}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.caption{display:grid;grid-template-columns:max-content 1fr;gap:14px;padding:16px 0 0;align-items:baseline}
+.caption p{color:#395960}
+aside{padding:20px 0 0 22px;border-left:1px solid var(--hair)}
+aside>p{color:#446162;margin:10px 0 18px;font-size:14px}
+form{display:grid;gap:10px}
+label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+input[type=number]{width:103px;background:#ffffff96;border:1px solid var(--hair);padding:6px 8px;font:500 16px/1.4 ui-monospace,monospace;border-radius:0;text-align:right}
+output{display:block;background:var(--ink);padding:18px;color:var(--paper);margin:8px 0 0}
+output strong{display:block;font:normal 31px/1.35 ui-monospace,monospace;letter-spacing:-.045em;color:var(--accent)}
+output span{font-size:13px}output p{font-size:14px}
+.buttons{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap}
+.buttons button{font-size:13px;padding:6px 2px;color:var(--teal);border-bottom:1px solid #90aca8}
+footer{padding-top:12px;border-top:1px solid var(--hair);color:#456464;font-size:13px;margin-top:22px}
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr);gap:20px}aside{border:0;border-top:1px solid var(--hair);padding:18px 0}form{grid-template-columns:1fr 1fr}output,.buttons{grid-column:span 2}label{display:grid;gap:3px}input[type=number]{width:100%}}
+@media(max-width:560px){main{margin:16px auto}h1{font-size:36px}.head{margin:16px 0}.head p{font-size:13px}.mini,.kicker{font-size:10px}.stamp{font-size:11px}#counter{font-size:13px}nav{grid-template-columns:repeat(3,1fr)}nav button{padding:5px}nav small{font-size:11px}.caption{gap:9px}.caption p{font-size:14px}h2{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="kicker">TIDEGLASS &nbsp; / &nbsp; 02</div><div class="mini">Aster Thread &nbsp;·&nbsp; EP</div></header>
+<div class="head"><h1>Glass Tide</h1><p>无声分镜练习　·　18 秒　/　30 fps</p></div>
+<div class="grid">
+<section aria-label="按帧查看分镜">
+<div id="screen">
+<div class="card" hidden><div class="orb"></div><div class="center"><b>NEW EP</b><i>TIDEGLASS</i></div></div>
+<div class="card" hidden><div class="center"><b>08.24</b><span>Digital Release</span></div></div>
+<div class="card" hidden><div class="orb"></div><div class="center"><b><em>Glass Tide</em></b><span>Aster Thread</span></div></div>
+<div class="card" id="track"><div class="cover"><div class="orb"></div><b>Glass Tide</b><small>Aster Thread</small></div><div class="track"><small>Tracklist &nbsp; / &nbsp; 03</small><hr><div><span>01</span>Undertow</div><em><span>▶ 02</span>Glass Tide</em><div><span>03</span>Salt Lines</div><hr><small>08.24 &nbsp; Digital EP</small></div></div>
+<div class="card" id="tail" hidden><div class="center"><b>Aster Thread</b></div></div>
+</div>
+<div class="stamp"><span id="counter"></span><span id="clock"></span><span>30 fps</span></div>
+<div id="strip" aria-hidden="true"></div>
+<input type="range" id="frame" min="0" max="539" value="180" aria-label="查看第几帧">
+<nav aria-label="跳至各幕首帧"></nav>
+<div class="caption"><h2 id="title"></h2><p id="note"></p></div>
+</section>
+<aside>
+<h2>强拍对位</h2>
+<p>把揭晓时刻减去片段开头到强拍的时间，得到声音应进入时间线的位置。</p>
+<form id="calc">
+<label>揭晓帧 <input id="hit" type="number" min="0" max="539" step="1" value="120" required></label>
+<label>前导时长（毫秒） <input id="lead" type="number" min="0" max="60000" step="1" value="600" required></label>
+<output for="hit lead" aria-live="polite" id="result"></output>
+<div class="buttons"><button type="button" id="use">用当前画面作揭晓帧</button><button type="reset">恢复示例</button></div>
+</form>
+<p>按 48 kHz 计算。若落在两帧之间，可切换到音频时间单位，按采样定位。试算只改变入点读数，分镜保持原排期。</p>
+</aside>
+</div>
+<footer>演出、发行信息和封面均为虚构示例。拖动滑块或按方向键逐帧查看示意画面，点击幕名可跳到该幕首帧。页面可离线使用，不含录音。</footer>
+</main>
+<script>
+const get=id=>document.getElementById(id)
+const stages=[
+ [0,'预告',0,'留出两秒读清发行形式，先不展示标题。'],
+ [60,'日期',1,'日期和上线动作同时出现。第 102 帧进入试听片段，留下 18 帧的前导。'],
+ [120,'揭晓',2,'第 120 帧首次看见标题和艺名。示例把这个动作安排在强拍上。'],
+ [180,'曲序',3,'三首曲目同时出现。第 02 行的播放标记和高亮独立于光效，曲序稳定显示 9.4 秒。'],
+ [462,'淡出',3,'为尾音留一秒。文字和封面一同退场，避免把最后一个音节切断。'],
+ [492,'署名',4,'艺名在深色背景上停留 1.6 秒。第 539 帧是最后一帧。']
+]
+const cards=[...document.querySelectorAll('.card')]
+const keys=stages.map(([at,name],idx)=>{
+ const btn=document.createElement('button')
+ const next=stages[idx+1]?.[0]??540
+ const sm=document.createElement('small')
+ sm.textContent=at+'–'+(next-1)
+ btn.append(name,sm)
+ btn.onclick=()=>{get('frame').value=at;draw()}
+ document.querySelector('nav').append(btn)
+ get('strip').append(document.createElement('span'))
+ return btn
+})
+function draw(){
+ const f=Number(get('frame').value)
+ const idx=stages.filter(s=>s[0]<=f).length-1
+ const [at,name,card,note]=stages[idx]
+ cards.forEach((el,i)=>el.hidden=i!==card)
+ get('track').style.opacity=idx===4?1-(f-at)/30:1
+ get('counter').textContent='F '+String(f).padStart(3,'0')+' / 539'
+ get('clock').textContent=(f/30).toFixed(3)+' s'
+ get('title').textContent=name
+ get('note').textContent=note
+ keys.forEach((btn,i)=>{
+  btn.setAttribute('aria-pressed',String(i===idx))
+  get('strip').children[i].classList.toggle('now',i===idx)
+ })
+}
+function recalc(){
+ const hit=get('hit').valueAsNumber,lead=get('lead').valueAsNumber
+ const out=get('result')
+ if(!get('calc').checkValidity()){
+  out.textContent='请输入 0 到 539 的整数帧，以及 0 到 60000 之间的整数毫秒。'
+  return
+ }
+ const sample=hit*1600-lead*48
+ if(sample<0){out.textContent='入点早于片头 '+(-sample/48000).toFixed(3)+' 秒。可延后揭晓，或重选片段。';return}
+ const title=document.createElement('span'),num=document.createElement('strong'),detail=document.createElement('p')
+ title.textContent='试听片段入点'
+ num.textContent=(sample/48000).toFixed(3)+' s'
+ detail.textContent='第 '+Number((sample/1600).toFixed(2))+' 帧 · '+sample+' 个采样'
+ out.replaceChildren(title,num,detail)
+}
+get('frame').oninput=draw
+get('calc').oninput=recalc
+get('calc').onsubmit=e=>e.preventDefault()
+get('calc').onreset=()=>setTimeout(recalc,0)
+get('use').onclick=()=>{get('hit').value=get('frame').value;recalc()}
+draw()
+recalc()
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+body{margin:0;background:#efeae2;color:#432b2b;font:16px/1.7 Arial,"Microsoft YaHei",sans-serif}
+header,main{margin:auto;width:min(1200px,94%);display:flex;gap:32px;justify-content:space-between}
+header{align-items:center;margin:28px auto 25px;flex-wrap:wrap;gap:14px}
+h1,h2,h3,p{margin:0}
+h1{font:normal 36px/1.3 Georgia,serif}h1 i{font:17px sans-serif;margin-left:8px}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+button{background:transparent;border:1px solid #965255;border-radius:4px;color:#773035;font:inherit;font-size:15px;padding:7px 14px;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:#812330;color:white}
+main{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(265px,1fr);margin-bottom:60px}
+aside{font-size:16px;max-width:46em}aside h3{font-size:17px;margin-top:22px}aside p{margin-top:6px}aside output,aside a{display:block;margin-top:18px;color:#812330}
+@media(max-width:850px){main{grid-template-columns:100%;gap:24px}header{margin-top:12px}button{font-size:14px;padding:6px 10px}}
+.frame{position:relative;aspect-ratio:1000/1414;overflow:hidden;box-shadow:0 6px 30px #44251820}
+#poster{--red:#822330;--paper:#fff5dd;position:absolute;top:0;left:0;width:1000px;height:1414px;overflow:hidden;transform-origin:top left;background:var(--paper);color:var(--red);font:normal 20px/1 "Times New Roman",serif}
+#poster>*{position:absolute;left:40px;right:40px}
+#poster .top{top:20px;padding-bottom:10px;border-bottom:1.7px solid;display:flex;align-items:center;justify-content:space-between;font:700 16px/20px Arial,sans-serif;letter-spacing:3px}
+.top em{font:normal 21px/18px "Segoe UI Symbol",sans-serif}.top span:last-child{text-align:right}.top span:first-child,.top span:last-child{width:260px}
+#poster .word{top:46px;line-height:175px;font-family:"Bodoni MT","Times New Roman",serif;font-size:144px;white-space:nowrap;letter-spacing:-8px;text-align:center}
+.word i{font-weight:400;letter-spacing:-9px}
+.photo{top:224px;height:582px;overflow:hidden;background:#5d3021;border-radius:460px 460px 0 0 / 154px 154px 0 0}
+.photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 22%}
+.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 51%,#33101224 65%,#2e090bd5)}
+#poster .ornaments{inset:0;width:100%;height:100%;pointer-events:none}
+.headline{top:653px;text-align:center;color:var(--paper);font:bold 86px/130px "Songti SC","Noto Serif CJK SC","SimSun",serif;letter-spacing:13px;text-indent:13px}
+.dates{top:819px;height:181px;border-top:2px solid;border-bottom:2px solid;display:flex;align-items:center;justify-content:space-between}
+.day{display:flex;align-items:center;justify-content:space-between;width:342px;font-size:117px;line-height:1;font-variant-numeric:tabular-nums}
+.day b{font-weight:normal;letter-spacing:-6px;min-width:110px;text-align:center}
+.day i{height:105px;border-right:2.5px solid;transform:rotate(24deg);margin:0 14px}
+.day small{font:700 18px/1.28 Arial,sans-serif;letter-spacing:.06em;align-self:flex-start;margin:18px 0 0 3px}
+.mid{width:160px;font:bold 16px/1.5 Arial,sans-serif;text-align:center;letter-spacing:.15em}
+.mid svg{display:block;margin-top:8px;width:100%}
+.copy{display:grid;grid-template-columns:1fr 1fr;top:1032px}
+.copy>div:last-child{padding-left:40px;border-left:1px solid}
+.copy h2{display:flex;align-items:baseline;gap:16px;font:bold 35px/1.3 "Songti SC","Noto Serif CJK SC",SimSun,serif;letter-spacing:.06em}
+.copy h2 span{font:bold 15px Arial,sans-serif;letter-spacing:.1em}
+.copy p{margin-top:13px;font:22px/1.8 "Microsoft YaHei","PingFang SC",sans-serif;color:#4b261f;white-space:nowrap;letter-spacing:.02em}
+.foot{top:1259px;height:107px;border-block:2px solid;display:flex;justify-content:space-between;align-items:center;font:bold 28px/1 "Songti SC","Noto Serif CJK SC",SimSun,serif;letter-spacing:1px}
+.strip{top:1377px;display:flex;justify-content:space-between;font:700 14px/1.5 Arial,"Microsoft YaHei",sans-serif;letter-spacing:.13em}
+#poster #guides{top:0;bottom:0;border-inline:2px dashed #ff4c4c;pointer-events:none}
+#guides:before{content:"";height:100%;position:absolute;left:50%;border-left:2px dashed #069ed5}
+#guides div{position:absolute;left:-42px;width:1000px;border-top:2px dashed #069ed5}
+#guides div:nth-child(1){top:806px}#guides div:nth-child(2){top:1000px}#guides div:nth-child(3){top:1259px}

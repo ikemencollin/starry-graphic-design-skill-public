@@ -1,0 +1,43 @@
+{
+  "key": "tideglass-ensemble-01",
+  "title": "TIDEGLASS · 公式照取景练习",
+  "items": [
+    {
+      "id": "G1",
+      "image": "../tideglass/media/groups/aster-thread.jpg",
+      "label": "Aster Thread",
+      "note": "用于招募海报的原图，保留三人脸部与手势。"
+    },
+    {
+      "id": "G2",
+      "image": "../tideglass/media/groups/paper-parade.jpg",
+      "label": "Paper Parade",
+      "note": "比较横幅照片的两侧空间。"
+    },
+    {
+      "id": "G3",
+      "image": "../tideglass/media/groups/soda-atlas.jpg",
+      "label": "Soda Atlas",
+      "note": "比较服装色与主标题的明暗对比。"
+    }
+  ],
+  "groups": [
+    {
+      "title": "先看角色与空间",
+      "ids": [
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "note": "依次看头顶、手势和两侧，想一想文字可以放在哪里。"
+    },
+    {
+      "title": "试排团名与日期",
+      "ids": [
+        "G3",
+        "G1"
+      ],
+      "note": "同一个编号的选择会在两组间同步。"
+    }
+  ]
+}
