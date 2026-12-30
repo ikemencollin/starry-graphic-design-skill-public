@@ -26,10 +26,12 @@
 在此目录运行以下命令。
 
 ```sh
-python -m pip install Pillow moderngl
+python -m pip install Pillow moderngl numpy opencv-python
 python render.py --frames 45 120 198 240 300 --out proof
 python render.py --out "TS01-Aster Thread.mp4"
 ```
+
+成片采用默认成品导出流程；导出选项、复核方法及特殊交付要求见[成品导出与复核](../../references/origin-mark.md)。音轨保持原样；`--frames` 导出的校样保留原始画面。
 
 选择新的输出名可以保留上一版。脚本只在显式传入 `--force` 时覆盖已有文件。换画幅或用于现场时，另按屏幕拼接图、播放机、音频路由与切场指令验收。
 

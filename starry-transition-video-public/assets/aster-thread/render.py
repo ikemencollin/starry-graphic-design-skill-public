@@ -1,5 +1,6 @@
 """TIDEGLASS concert opener. 360 frames at 30 Hz, GLSL 330 and stereo audio."""
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import sys, subprocess, argparse, shutil, json
 import moderngl as gl
 from PIL import Image, ImageDraw, ImageFont
@@ -57,6 +58,8 @@ def main():
     ap.add_argument("--egl",action="store_true")
     ap.add_argument("--frames",type=int,nargs='+',help="Write proof frames to the output directory instead of a video.")
     ap.add_argument("--force",action="store_true")
+    ap.add_argument("--no-watermark",action="store_true",
+                    help="Skip the default B+D source mark on the public MP4. Proof frames are always clean.")
     args=ap.parse_args()
     cfg=json.loads(args.config.read_text('utf-8-sig'))
     root=args.config.resolve().parent/'assets'
@@ -104,10 +107,34 @@ def main():
          '-af','atrim=duration=12,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.004,afade=t=out:st=11.84:d=0.16',
          '-c:v','libx264','-crf','15','-threads','6','-preset','medium','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709',
          '-c:a','aac','-ar','48000','-ac','2','-b:a','320k','-movflags','+faststart',str(args.out)]
-    with subprocess.Popen(cmd,stdin=subprocess.PIPE) as p:
-        for i in range(360):
-            p.stdin.write(render(i))
-            if i%60==59: print(i+1,flush=True)
-        p.stdin.close()
-        if p.wait():sys.exit('FFmpeg failed')
+    # Embed B before encoding so neither video nor audio needs a second encode.
+    if not args.no_watermark:
+        scripts=BASE.parent.parent/'scripts'
+        if not (scripts/'origin_mark.py').is_file():
+            ap.error("Keep the public skill folder together, or use --no-watermark for a clean export.")
+        sys.path.insert(0,str(scripts))
+        import numpy as np
+        from origin_mark import mark_frame, finish_marked
+        print("Public export: B + D source mark enabled. Use --no-watermark to opt out.",flush=True)
+    with TemporaryDirectory(dir=args.out.parent) as stage:
+        tmp=Path(stage)/"render.mp4"
+        cmd[-1]=str(tmp)
+        with subprocess.Popen(cmd,stdin=subprocess.PIPE) as p:
+            for i in range(360):
+                pixels=render(i)
+                if not args.no_watermark:
+                    rgb=np.frombuffer(pixels,dtype=np.uint8).reshape(H,W,3)
+                    pixels=mark_frame(rgb[:,:,::-1])[:,:,::-1].tobytes()
+                p.stdin.write(pixels)
+                if i%60==59: print(i+1,flush=True)
+            p.stdin.close()
+            if p.wait():sys.exit('FFmpeg failed')
+        if not args.no_watermark:
+            print(json.dumps(finish_marked(tmp,args.out,overwrite=args.force),ensure_ascii=False))
+        elif args.force:
+            tmp.replace(args.out)
+        else:
+            import os
+            if os.name=="nt": tmp.rename(args.out)
+            else: os.link(tmp,args.out)
 if __name__=='__main__':main()

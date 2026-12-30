@@ -1,8 +1,8 @@
-# STARRY 平面设计与视频 · 公开版 v1.8.1
+# STARRY 平面设计与视频 · 公开版 v1.9.0
 
 三套独立安装的 Codex 技能，配一组虚构演出案例。可以从一张公式照开始做招募海报，也可以直接看舞台出场片或试排发行预告。
 
-**[下载完整安装包](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v1.8.1-public/STARRY-Design-Video-Skills-v1.8.1-public.zip)**　·　[12 秒有声样片](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v1.8.1-public/Aster-Thread-TS01-v3.mp4)　·　[招募海报](docs/aster-thread.jpg)　·　[版本说明](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/tag/v1.8.1-public)
+**[下载完整安装包](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v1.9.0-public/STARRY-Design-Video-Skills-v1.9.0-public.zip)**　·　[12 秒有声样片](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v1.9.0-public/Aster-Thread-TS01-v3-BD.mp4)　·　[招募海报](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v1.9.0-public/Aster-Thread-Audition-BD.jpg)　·　[版本说明](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/tag/v1.9.0-public)
 
 | 任务 | 技能与入口 | 解压后可以试什么 |
 |---|---|---|
@@ -26,7 +26,7 @@
 
 ### 02　出场提示如何变成名牌
 
-[![Aster Thread 舞台名牌](docs/aster-thread-stage.jpg)](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v1.8.1-public/Aster-Thread-TS01-v3.mp4)
+[![Aster Thread 舞台名牌](docs/aster-thread-stage.jpg)](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v1.9.0-public/Aster-Thread-TS01-v3-BD.mp4)
 
 TIDEGLASS 字标、出场提示与艺人卡共 360 帧。第 6 秒随配乐重拍揭开三人公式照，团名落在相框下沿。按[三幕说明](starry-transition-video-public/assets/aster-thread/README.md)逐帧检查换字，再用单条清单验收 MP4。随附 Python 与 GLSL 源码，播放无需安装渲染工具。重制需要本地字体、OpenGL 环境和 FFmpeg。
 
