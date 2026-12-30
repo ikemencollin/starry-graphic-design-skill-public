@@ -1,8 +1,25 @@
-# STARRY 平面设计与视频 · 公开版 v1.9.0
+# STARRY 平面设计与监修 V2.0
 
-三套独立安装的 Codex 技能，配一组虚构演出案例。可以从一张公式照开始做招募海报，也可以直接看舞台出场片或试排发行预告。
+> 帮我做张活动海报，风格还没想好。
 
-**[下载完整安装包](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v1.9.0-public/STARRY-Design-Video-Skills-v1.9.0-public.zip)**　·　[12 秒有声样片](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v1.9.0-public/Aster-Thread-TS01-v3-BD.mp4)　·　[招募海报](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v1.9.0-public/Aster-Thread-Audition-BD.jpg)　·　[版本说明](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/tag/v1.9.0-public)
+把这句话发给 Codex 就能开始。手边有活动文案、排期表或聊天截图，直接发过去，AI 会先整理已有信息，再问还缺什么。
+
+**[下载平面设计 Skill](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v2.0.0-public/STARRY-Graphic-Design-v2.0.0-public.zip)**　·　[下载设计与视频完整包](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/download/v2.0.0-public/STARRY-Design-Video-Skills-v2.0.0-public.zip)　·　[打开 KN. 风格导航](https://moodboard.wrdks.live/#guide)　·　[版本说明](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/tag/v2.0.0-public)
+
+<a href="docs/workflow-v2.png"><img src="docs/workflow-v2.png" width="660" alt="从一句话到活动海报。确认用途和尺寸，核对演出四项资料，看图选风格，试排并交付成图和可编辑稿。"></a>
+
+## 第一次做活动海报
+
+1. **说清用途。** 发手机、线下打印还是都要？是否必须按 A4 比例？没有硬性要求时，AI 会结合照片和信息量推荐画幅。
+2. **把手边的资料发给 AI。** 演出会优先核对 TT、各场 OPEN 与 START、场地名称、参演艺人正式名称和公式照。暂不公布的资料可以只用于核对。遇到不确定的艺名和照片，可以授权支持浏览器操作的 AI 查微博官宣。需要登录时请在自己的浏览器里完成。
+3. **看图选方向。** 打开 [KN. 风格导航](https://moodboard.wrdks.live/#guide)，点「平面海报」，给喜欢的样图点爱心。在同一标签页的愿望清单里指定主参考或加备注，选择「提交并生成长图」，下载后发回聊天。已有参考图也可以直接发。
+4. **选交付方式。** 首次使用会检查当前可用的制作工具。建议保留一份能改文字、换照片的稿件，另导出发布图。没有设计软件时，也可以用支持生图的 AI 直接做图。
+
+首次安装时，解压后把整个 `starry-graphic-design-public` 文件夹放入用户或项目的 `.agents/skills/`，重新打开工作区，选择 `$starry-graphic-design-public`。更新时请先保留自己改过的文件。
+
+## 完整包里还有什么
+
+平面设计升级至 2.0，两套视频技能沿用 1.9.0，三套都能独立安装。[查看旧版 1.9.0](https://github.com/ikemencollin/starry-graphic-design-skill-public/releases/tag/v1.9.0-public)
 
 | 任务 | 技能与入口 | 解压后可以试什么 |
 |---|---|---|
@@ -36,9 +53,9 @@ TIDEGLASS 字标、出场提示与艺人卡共 360 帧。第 6 秒随配乐重�
 
 从专辑技能打开 [assets/storyboard.html](starry-album-release-video-public/assets/storyboard.html)。按 30 fps 计算，标题在第 120 帧揭晓，片段第一强拍前有 600 毫秒前导，试听应从第 102 帧进入。练习页无声，实际测量需要提供本次剪辑使用的录音和成片。
 
-## 在 Codex 中用
+## 更多提示词
 
-解压后将需要的完整技能文件夹放进用户或项目的 `.agents/skills/`，保留目录层级。重新打开对应工作区，输入 `$` 选择技能。浏览器示例可以单独离线打开，直接在 GitHub 查看 HTML 会看到源码。
+完整包按同样的方法安装需要的技能。示例请下载后在浏览器中打开。
 
 > 用 $starry-graphic-design-public 检查改期稿。保留画板一，只允许画板二的截止日期变化，确认星期也改对了。
 
